@@ -80,6 +80,3 @@ Want the same idea with money? See [rattle-kanjoos-refund](https://github.com/me
 
 Can you write a fourth car which passes all three rules, and still nobody would want to sit in it? Open an issue with your answer 🙂
 
-## Please do not put this in a real car
-
-This is only for learning. The model knows a position, a home and a top speed, and nothing about roads, people or brakes. Rattle and AnTT are research previews too, with known holes and no security audit.
