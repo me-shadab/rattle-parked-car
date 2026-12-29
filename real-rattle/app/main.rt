@@ -1,0 +1,17 @@
+// The parked car, in Rattle. The exit status is the answer.
+
+/// May the car go `extra` km/h faster?
+fn may_speed_up(speed: u8, extra: u8) -> bool
+    requires { speed ≤ 80 }
+{
+    extra <= 80 - speed
+}
+
+fn main() -> u8 {
+    // 60 + 10 is fine, and 60 + 200 is not.
+    if may_speed_up(60, 10) {
+        if may_speed_up(60, 200) { 1 } else { 42 }
+    } else {
+        2
+    }
+}

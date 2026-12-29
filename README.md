@@ -46,7 +46,9 @@ Checking `extra <= 80 - speed` instead is safe, and that is proven in [`Overflow
 
 [Rattle](https://github.com/anthropics/rattle) is a Rust-like language from Anthropic, where functions carry contracts and a verified build fails if they are not proven. [AnTT](https://github.com/anthropics/rattle/tree/main/antt) (say it like "ant") is the proof checker behind it.
 
-This repo uses **only AnTT**, on a small model of a car. It is not a compiled Rattle program.
+The proofs here use **only AnTT**, on a small model of a car. They are not about a compiled Rattle program.
+
+There is also one small program in Rattle itself, in [`real-rattle/`](real-rattle). It was compiled and run on a Mac through Docker, without the 32 GB machine that the full compiler needs. It runs, but nothing about it is proven.
 
 ## How to run it
 
@@ -62,7 +64,7 @@ git clone --depth 1 https://github.com/anthropics/rattle.git
 
 You should see `proofs/` accepted, both claims in `proofs-rejected/` refused **as expected**, and the Rust version approving 60 + 200.
 
-AnTT's authors have mainly tested it on x86-64 Linux. It has also worked here on ARM Linux with stable Rust 1.100.1. If the pinned nightly Rust does not download, put `RUSTUP_TOOLCHAIN=stable` before `cargo build`. Checked against Rattle commit `3237c14`.
+AnTT's authors have mainly tested it on x86-64 Linux. It also works on a Mac with an Apple M5 chip, where the build took 7 minutes, and on ARM Linux with stable Rust 1.100.1. If the pinned nightly Rust does not download, put `RUSTUP_TOOLCHAIN=stable` before `cargo build`. Checked against Rattle commit `3237c14`.
 
 ## Where to look
 
@@ -70,6 +72,7 @@ AnTT's authors have mainly tested it on x86-64 Linux. It has also worked here on
 - [`proofs/src/Overflow.antt`](proofs/src/Overflow.antt): the safe version of the speed check.
 - [`proofs-rejected/`](proofs-rejected): two wrong claims which AnTT must refuse.
 - [`rust-overflow/src/main.rs`](rust-overflow/src/main.rs): the overflow in plain Rust.
+- [`real-rattle/`](real-rattle): the speed check in Rattle itself, with Docker.
 
 Want the same idea with money? See [rattle-kanjoos-refund](https://github.com/me-shadab/rattle-kanjoos-refund), where a proven refund pays ₹0.
 
