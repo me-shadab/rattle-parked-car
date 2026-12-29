@@ -32,7 +32,7 @@ A proof only checks the rule you wrote. It says nothing about the rule you forgo
 
 `rust-overflow/` has a normal Rust check, `speed + extra <= 80`, with three passing tests. The speed is stored in a `u8`, which holds only 0 to 255. At 60 km/h, a request for 200 more becomes 260, wraps around to 4, and gets approved.
 
-![Terminal replay: three tests pass, then adding 200 km/h at 60 km/h is approved](gifs/overflow-replay.gif)
+![Terminal replay: three tests pass, then adding 200 km/h at 60 km/h is approved](gifs/overflow-on-my-mac.gif)
 
 When the proof checker is asked to prove that this check is safe, it refuses and finds its own example:
 
