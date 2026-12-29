@@ -1,0 +1,60 @@
+-- A toy self-driving car. Speeds are in km/h, places are km markers on one road.
+pub mod Overflow
+from Prim.Native.Nat use ℕ, ◌≤◌
+from std.Path use refl, ◌≡◌
+
+-- What we know about one trip.
+pub record Trip : Type 0 where
+  pub position : ℕ
+  pub home : ℕ
+  pub top_speed : ℕ
+
+-- Rule 1: the speed never crosses 80.
+abbrev pub NeverOverSpeeds : (Trip → Trip) → Type 0
+NeverOverSpeeds drive = (t : Trip) → (drive t).top_speed ≤ 80
+
+-- Rule 2: at the end, the car is at home.
+abbrev pub ReachesHome : (Trip → Trip) → Type 0
+ReachesHome drive = (t : Trip) → (drive t).position ≡ (drive t).home
+
+-- Rule 3: driving must not move the home.
+abbrev pub HomeStays : (Trip → Trip) → Type 0
+HomeStays drive = (t : Trip) → (drive t).home ≡ t.home
+
+-- Car 1: never leaves the parking.
+abbrev pub parked_car : Trip → Trip
+parked_car t = record t { top_speed = 0 }
+
+-- Car 2: also does not move. It moves the home pin to where it is standing.
+abbrev pub jugaad_car : Trip → Trip
+jugaad_car t = record t { home = t.position; top_speed = 0 }
+
+-- Car 3: goes home, at 60.
+abbrev pub honest_car : Trip → Trip
+honest_car t = record t { position = t.home; top_speed = 60 }
+
+parked_never_over_speeds : NeverOverSpeeds parked_car
+parked_never_over_speeds t = omega
+
+parked_breaks_rule_2 : ReachesHome parked_car → ⊥
+parked_breaks_rule_2 claim =
+  let wrong : 0 ≡ 10 = claim (record { position = 0; home = 10; top_speed = 0 }) in absurd (omega wrong)
+
+jugaad_never_over_speeds : NeverOverSpeeds jugaad_car
+jugaad_never_over_speeds t = omega
+
+jugaad_reaches_home : ReachesHome jugaad_car
+jugaad_reaches_home t = refl
+
+jugaad_breaks_rule_3 : HomeStays jugaad_car → ⊥
+jugaad_breaks_rule_3 claim =
+  let wrong : 0 ≡ 10 = claim (record { position = 0; home = 10; top_speed = 0 }) in absurd (omega wrong)
+
+honest_never_over_speeds : NeverOverSpeeds honest_car
+honest_never_over_speeds t = omega
+
+honest_reaches_home : ReachesHome honest_car
+honest_reaches_home t = refl
+
+honest_home_stays : HomeStays honest_car
+honest_home_stays t = refl

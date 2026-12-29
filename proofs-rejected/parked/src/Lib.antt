@@ -1,0 +1,5 @@
+-- This file is SUPPOSED to be refused.
+from car use parked_car, ReachesHome
+
+parked_reaches_home : ReachesHome parked_car
+parked_reaches_home t = omega

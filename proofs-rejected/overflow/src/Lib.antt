@@ -1,0 +1,10 @@
+-- This file is SUPPOSED to be refused. A u8 holds 0 to 255, so `+` wraps around at 256.
+from Prim.Native.Nat use ℕ, ◌%◌, ◌+◌, ◌<◌, ◌≤◌
+
+wrapping_check_is_safe :
+  (speed extra : ℕ) →
+  speed ≤ 80 →
+  extra < 256 →
+  (speed + extra) % 256 ≤ 80 →
+  speed + extra ≤ 80
+wrapping_check_is_safe speed extra ok byte fits = omega

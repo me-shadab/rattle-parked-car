@@ -1,0 +1,9 @@
+-- `extra ≤ 80 - speed` cannot wrap around, and it is enough to stay under 80.
+from Prim.Native.Nat use ℕ, ◌+◌, ◌-◌, ◌≤◌
+
+subtraction_check_is_safe :
+  (speed extra : ℕ) →
+  speed ≤ 80 →
+  extra ≤ 80 - speed →
+  speed + extra ≤ 80
+subtraction_check_is_safe speed extra ok fits = omega
