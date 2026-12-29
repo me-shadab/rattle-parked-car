@@ -4,6 +4,8 @@ The rest of this repo uses AnTT, Rattle's proof checker, on a model of a car. Th
 
 Rattle's own [instructions](https://github.com/anthropics/rattle/blob/main/rattle/README.md#building-from-source) ask for x86-64 Linux, 32 GB of memory and four to six hours to build the full compiler. For a small program there is a shorter way: a slow compiler that runs inside AnTT, called [stage 0](https://github.com/anthropics/rattle/blob/main/rattle/reference/stage0/README.md). It needs neither the x86 machine nor the 32 GB.
 
+![Screenshots of a Mac terminal: docker is not found, then the build finishes in 318.8 seconds, the car is compiled, and the last line is 42](../gifs/my-terminal.gif)
+
 ## What it does
 
 [`app/main.rt`](app/main.rt) asks if a car at 60 km/h may go 10 faster, and then 200 faster, with a limit of 80. It returns 42 only if the first is allowed and the second is refused.
